@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Odd prime powers include prime fields and nontrivial extensions of prime fields.",
+      "clause": "finite-field",
+      "conclusion": "Both sides of the identity are elements of the same field F.",
+      "definitions": "A finite field has prime characteristic. The condition ringChar F ≠ 2 therefore expresses exactly odd characteristic.",
+      "dependencies": "Definition 2.1 takes q to be an odd prime power. Lean expresses this scope through field, finiteness and characteristic.",
+      "hypotheses": "Fintype supplies finiteness, and the characteristic premise excludes characteristic two for each instance.",
+      "nonvacuity": "Theorem 5.4 supplies concrete systems over the odd prime fields F3 and F7.",
+      "quantifiers": "The initial binder universally quantifies over F equipped with a field structure and a finite enumeration.",
+      "scope_and_credit": "The finite-field setting is the one used by Greaves, Iverson, Jasper and Mixon in Example 5.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 1 the single-vector example over F5 in the dossier has a = 1 and b = 0 and fails the identity.",
+      "clause": "dimension-and-congruences",
+      "conclusion": "The field image of each permitted natural dimension appears in the coefficient of b.",
+      "definitions": "The coordinate module Fin d → F has one coordinate per element of Fin d and has dimension d over F.",
+      "dependencies": "Example 5.8 states the two congruences for the previously known case. The frozen title and statement supply the explicit lower bound.",
+      "hypotheses": "The dimension premise is 2 ≤ d. Both residue classes omitted from the paper’s known case are allowed.",
+      "nonvacuity": "Theorem 5.4 gives admissible examples at d = 14 over F7 and d = 4 over F3, covering each newly allowed residue class.",
+      "quantifiers": "For each admissible field the target ranges over every natural dimension at least two.",
+      "scope_and_credit": "Example 5.8 supplies the question about removing both congruences. This registration records its positive-dimensional range from d = 2 upward.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The form may admit isotropic vectors. Nondegeneracy concerns the radical of the full bilinear form.",
+      "clause": "quadratic-space",
+      "conclusion": "Transporting a form and all vectors along a basis preserves every pairing and the resulting scalar identity.",
+      "definitions": "A basis transports an abstract d-dimensional space and its form to Fin d → F. BilinearForm, IsSymm and Nondegenerate implement Definition 2.1.",
+      "dependencies": "Definition 2.1 items O1 to O3 specify linearity, symmetry and nondegeneracy. Definition 2.2 explains the discriminant types.",
+      "hypotheses": "Both symmetry and nondegeneracy are required for each choice of B, with both discriminant types allowed.",
+      "nonvacuity": "The orthogonal geometries in Theorem 5.4 have nondegenerate symmetric forms and provide instances.",
+      "quantifiers": "For each field and dimension Lean ranges over all bilinear forms B on the coordinate module.",
+      "scope_and_credit": "The frozen coordinate formulation preserves the paper’s arbitrary orthogonal geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the formula gives three indexed entries, so the off-diagonal condition has instances.",
+      "clause": "gerzon-cardinality",
+      "conclusion": "The specified binomial size is an input to the implication whose output is the parameter identity.",
+      "definitions": "The type Fin ((d + 1).choose 2) has the cardinality of the stated binomial coefficient. Reindexing converts Fin to indices 1 through N.",
+      "dependencies": "Proposition 2.9 supplies the bound and its equality cardinality. Definition 2.8 uses a sequence as its input.",
+      "hypotheses": "The index count is the equality case of the bound. Each sequence entry belongs to the same space carrying B.",
+      "nonvacuity": "At d = 4 the theorem in the source constructs ten vectors, which is the indicated binomial cardinality.",
+      "quantifiers": "The binder ranges over every indexed sequence with exactly the indicated number of entries.",
+      "scope_and_credit": "The formal target concerns Gerzon saturation over finite fields in Example 5.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target permits a = 0. Such systems can occur in a nondegenerate ambient geometry.",
+      "clause": "diagonal-pairings",
+      "conclusion": "The square in the conclusion is the square of that common diagonal value a.",
+      "definitions": "The diagonal pairing is B evaluated on the same vector twice, as in Definition 2.8(i).",
+      "dependencies": "The matching source condition is Definition 2.8(i) on printed page 5.",
+      "hypotheses": "Every diagonal pairing is required to equal a in the field before the identity is asserted.",
+      "nonvacuity": "Theorem 5.4 with d = 4 and p = 3 gives the common diagonal value 3 = 0 and b = 1.",
+      "quantifiers": "One parameter a applies to every index of the sequence. Lean’s dummy index j has the same domain as the manuscript’s i.",
+      "scope_and_credit": "The variable a is the common pairing used by the authors, with its field arithmetic preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal is handled by the preceding conjunct. A zero value of b is admitted by the formula.",
+      "clause": "distinct-pairings",
+      "conclusion": "The right side of the target multiplies that same b by the field element d + 2.",
+      "definitions": "The off-diagonal quantity is the square of a bilinear pairing in F, as in Definition 2.8(ii).",
+      "dependencies": "Definition 2.8(ii) supplies the exact squared-pairing convention over a finite field.",
+      "hypotheses": "A single b is shared by all distinct pairs. The condition applies after checking i ≠ j.",
+      "nonvacuity": "Theorem 5.4 gives concrete saturating examples in which every squared off-diagonal entry equals one.",
+      "quantifiers": "The Lean condition ranges over every ordered pair of distinct sequence indices.",
+      "scope_and_credit": "The mathematical setting is the paper’s finite orthogonal geometry and its equiangular systems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a squared equals b, these parameters lie outside the Gerzon-bound premise of Proposition 2.9.",
+      "clause": "parameter-separation",
+      "conclusion": "For pairs that satisfy the inequality, the target asserts the separate identity involving the dimension.",
+      "definitions": "The square and comparison are computed in F. This is the same square of a used in Proposition 2.9.",
+      "dependencies": "The distinction comes from Proposition 2.9 and is reiterated in Remark 5.9.",
+      "hypotheses": "The condition a squared different from b is an explicit premise in Proposition 2.9 and in the frozen Lean target.",
+      "nonvacuity": "Theorem 5.4 with d = 14 and p = 7 has a squared equal to 2 and b equal to 1, satisfying the inequality.",
+      "quantifiers": "Every pair a and b in F is considered, with the conclusion conditional on their required inequality.",
+      "scope_and_credit": "The manuscript preserves the authors’ Gerzon-bound hypothesis while removing the two congruence restrictions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The field arithmetic also applies when d or d minus one reduces to zero. There is no division in the conclusion.",
+      "clause": "field-identity",
+      "conclusion": "The conclusion is exactly a squared equals the sum of the field image of d and two, multiplied by b.",
+      "definitions": "The image of the natural number d under Lean’s cast agrees with the canonical integer-to-field map on nonnegative integers.",
+      "dependencies": "The identity is quoted from Example 5.8. Proposition 2.10 supplies the source’s parameter relation for its restricted argument.",
+      "hypotheses": "The equality follows under the field, dimension, form, size, equiangularity and parameter-separation premises already listed.",
+      "nonvacuity": "Theorem 5.4 gives d = 4 over F3 with a = 0, b = 1 and d plus two equal to zero in the field.",
+      "quantifiers": "The identity is asserted for every field, dimension, form, vector sequence and pair of parameters satisfying the preceding premises.",
+      "scope_and_credit": "The question is due to the four paper authors. The fixed TrureTuring theorem result proves this registered implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a87b2698afbcc076c25e93f0ca64cd568595460fa16119de97489f89c76cc21",
+  "repository": "lean4human/L4H-20261209-192342-76D4-GerzonEqualityParameterIdentity",
+  "reviewer_operation": "site-review-JT6vK5UvKjLYoiT7t59PRIHPNuaoPPhgzstZhKeYTAU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement asks about the identity from the final paragraph of Example 5.8 for dimension at least two. The clauses cover odd finite fields, the dimension and removed congruences, the ambient form, the exact Gerzon cardinality, both equiangular conditions, the strict parameter inequality, and the field-valued conclusion. Definitions 2.1 and 2.8 and Propositions 2.9 and 2.10 give the mathematical context. The registration covers the two newly allowed residues and makes the one-dimensional boundary explicit through its lower bound. The adjacent construction questions have their own existential conclusions.",
+  "source_digest": "e74f59085e60463e606e9a6285d0ff9061a3fd4e5852e85c3d9bf42cd701aadf",
+  "target_id": "proposition"
+}
