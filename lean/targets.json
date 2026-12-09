@@ -24,6 +24,30 @@
           "value": "该恒等式约束维数至少为二时达到 Gerzon 界的等角参数，并涵盖例 5.8 留下的两类维数同余情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The frozen registration starts at d = 2. In dimension one the singleton can have a = 1 and b = 0 over F5 with B(x,y) = xy. The off-diagonal condition is then empty and the identity fails.",
+        "correspondence": {
+          "conclusion": "The theorem asks for a squared equal to the field image of d plus two, multiplied by b. It is a necessary identity for every family meeting the stated hypotheses.",
+          "correspondence": "Choose a basis to transport the space and form to Fin d → F, and use Fin ((d + 1).choose 2) to enumerate the same sequence. Lean quantifies over all choices and takes the identity in F.",
+          "definitions": "Definition 2.1 gives the symmetric nondegenerate bilinear form, and Definition 2.8 specifies a constant diagonal and a constant squared pairing on distinct indices. Proposition 2.9 determines the equality cardinality.",
+          "hypotheses": "The field is finite of odd characteristic, the dimension is at least two, the form is symmetric and nondegenerate, the ordered family has the Gerzon cardinality, and the two equiangular equations and a squared unequal to b are assumed.",
+          "reviewer": "site-review-JT6vK5UvKjLYoiT7t59PRIHPNuaoPPhgzstZhKeYTAU",
+          "scope": "Both omitted congruence classes are admitted in dimension at least two. The neighboring Table 4 existence questions and Problem 5.10 have distinct conclusions.",
+          "source_statement": "The last paragraph of Example 5.8 on printed page 21 asks whether the two dimension congruence conditions for the identity at Gerzon equality can be dropped. The frozen manuscript explicitly takes dimension at least two."
+        },
+        "dependencies": "The mathematical definitions are in Definitions 2.1 and 2.8 and the equality size is from Proposition 2.9. Proposition 2.10 is the source for the previously known restricted case as explained in Example 5.8. The frozen Target.lean imports Mathlib.",
+        "domains": "The variables range over finite fields of odd characteristic, natural dimensions at least two, all symmetric nondegenerate forms on the coordinate spaces, all sequences of the required length, and all pairs of field elements a and b.",
+        "evidence": {
+          "audit_sha256": "1fdbf6c8d32045a3b6671cad89b577983d3a51f20dfee1f3cf53d7c9f28efbbc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a87b2698afbcc076c25e93f0ca64cd568595460fa16119de97489f89c76cc21"
+        },
+        "nonvacuity": "Theorem 5.4 supplies a (3,1,12)-ETF for d = 14 over F7 and d = 4 over F3. In those fields a squared is respectively 2 and 0, both distinct from b = 1. These witnesses cover the residues d = 0 and d = 1 modulo the characteristic.",
+        "preparer": "site-publication-7d166138f042437e98adecaea57ddedb14162c04",
+        "reviewer": "site-review-JT6vK5UvKjLYoiT7t59PRIHPNuaoPPhgzstZhKeYTAU",
+        "source_sha256": "e74f59085e60463e606e9a6285d0ff9061a3fd4e5852e85c3d9bf42cd701aadf",
+        "target_digest": "84607abc8621f381b70b2b1ed27c7d35efc6a6e189ce1e7038a3461072fe4236"
+      },
       "source": {
         "authors": [
           "Gary R. W. Greaves",
@@ -37,7 +61,7 @@
         "revision": "7d166138f042437e98adecaea57ddedb14162c04",
         "sha256": "e74f59085e60463e606e9a6285d0ff9061a3fd4e5852e85c3d9bf42cd701aadf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "84607abc8621f381b70b2b1ed27c7d35efc6a6e189ce1e7038a3461072fe4236"
     }
   }
