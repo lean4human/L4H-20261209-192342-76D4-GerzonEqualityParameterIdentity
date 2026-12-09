@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192342-76D4-GerzonEqualityParameterIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Example 5.8 asks whether the parameter identity at equality in Gerzon’s bound holds without the restrictions $d\\not\\equiv 0\\pmod p$ and $d\\not\\equiv 1\\pmod p$. In dimensions $d\\ge 2$, does every system satisfying the assumptions below obey\n$$\na^2=(d+2)b\n$$\nin $\\mathbb{F}_q$? Here $d$ is mapped to the field by the canonical map from the integers.",
+          "title": "The Gerzon equality parameter identity over finite fields in dimension at least two",
+          "value": "The identity constrains the equiangular parameters in every dimension at least two when the Gerzon bound is attained, including the two dimension classes left open in Example 5.8."
+        },
+        "zh": {
+          "statement": "例 5.8 问，达到 Gerzon 界时，参数恒等式能否去掉 $d\\not\\equiv 0\\pmod p$ 与 $d\\not\\equiv 1\\pmod p$ 这两条限制。对维数 $d\\ge 2$，满足下列假设的每个向量组是否都在 $\\mathbb{F}_q$ 中满足\n$$\na^2=(d+2)b \\,?\n$$\n式中的 $d$ 通过整数到该域的自然映射取值。",
+          "title": "有限域上维数至少为二时的 Gerzon 界取等参数恒等式",
+          "value": "该恒等式约束维数至少为二时达到 Gerzon 界的等角参数，并涵盖例 5.8 留下的两类维数同余情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gary R. W. Greaves",
+          "Joseph W. Iverson",
+          "John Jasper",
+          "Dustin G. Mixon"
+        ],
+        "locator": "arXiv:2012.13642v2, §5.2, Example 5.8, printed p. 21, final paragraph on removing the congruence restrictions on d in the Gerzon equality identity.",
+        "path": "README.md",
+        "prior_credit": "Greaves, Iverson, Jasper and Mixon pose the question in Example 5.8 and explain the known case with d congruent to neither 0 nor 1 modulo p. TrureTuring proves the identity for d ≥ 2 in D5.S3.QuadraticForms.GerzonEqualityParameterIdentity.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "7d166138f042437e98adecaea57ddedb14162c04",
+        "sha256": "e74f59085e60463e606e9a6285d0ff9061a3fd4e5852e85c3d9bf42cd701aadf"
+      },
+      "state": "preparing",
+      "target_digest": "84607abc8621f381b70b2b1ed27c7d35efc6a6e189ce1e7038a3461072fe4236"
+    }
+  }
 }
