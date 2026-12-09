@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb{F}_q$ be a finite field of odd characteristic $p$.",
+      "id": "finite-field",
+      "lean_fragment": "∀ (F : Type) [Field F] [Fintype F], ringChar F ≠ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Example 5.8 asks whether the parameter identity at equality in Gerzon’s bound holds without the restrictions $d\\not\\equiv 0\\pmod p$ and $d\\not\\equiv 1\\pmod p$. In dimensions $d\\ge 2$, does every system satisfying the assumptions below obey",
+      "id": "dimension-and-congruences",
+      "lean_fragment": "∀ d : ℕ, 2 ≤ d →\n      ∀ B : LinearMap.BilinForm F (Fin d → F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B$ be a nondegenerate symmetric bilinear form on a $d$-dimensional $\\mathbb{F}_q$-vector space, where $d\\ge 2$.",
+      "id": "quadratic-space",
+      "lean_fragment": "∀ B : LinearMap.BilinForm F (Fin d → F), B.IsSymm → B.Nondegenerate →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $N=\\binom{d+1}{2}$ and let $(\\varphi_i)_{i=1}^N$ be a sequence of vectors in this space.",
+      "id": "gerzon-cardinality",
+      "lean_fragment": "∀ (φ : Fin ((d + 1).choose 2) → Fin d → F) (a b : F),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(\\varphi_i,\\varphi_i)=a \\quad\\text{for every } i,",
+      "id": "diagonal-pairings",
+      "lean_fragment": "((∀ j, B (φ j) (φ j) = a) ∧ (∀ i j, i ≠ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(\\varphi_i,\\varphi_j)^2=b \\quad\\text{for all } i\\ne j.",
+      "id": "distinct-pairings",
+      "lean_fragment": "(∀ i j, i ≠ j → B (φ i) (φ j) ^ 2 = b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For parameters $a,b\\in\\mathbb{F}_q$ with $a^2\\ne b$, assume",
+      "id": "parameter-separation",
+      "lean_fragment": "a ^ 2 ≠ b →\n          a ^ 2 = ((d : F) + 2) * b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a^2=(d+2)b\n$$\nin $\\mathbb{F}_q$? Here $d$ is mapped to the field by the canonical map from the integers.",
+      "id": "field-identity",
+      "lean_fragment": "a ^ 2 = ((d : F) + 2) * b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d166138f042437e98adecaea57ddedb14162c04",
+  "reading": {
+    "en": {
+      "contribution": "The target states the identity for arbitrary finite fields of odd characteristic and arbitrary nondegenerate symmetric forms in dimension at least two. It makes the exact Gerzon cardinality and the distinct-index pairings explicit.",
+      "credit": "Gary R. W. Greaves, Joseph W. Iverson, John Jasper, and Dustin G. Mixon posed the question in Example 5.8 of arXiv:2012.13642v2. The source derives the identity under the two congruence restrictions. The affirmative result in dimension at least two is credited to the fixed TrureTuring declaration.",
+      "motivation": "Example 5.8 asks how much Gerzon equality alone constrains the common equiangular parameters once the two dimension congruence restrictions are removed.",
+      "statement": "Example 5.8 asks whether the parameter identity at equality in Gerzon’s bound holds without the restrictions $d\\not\\equiv 0\\pmod p$ and $d\\not\\equiv 1\\pmod p$. In dimensions $d\\ge 2$, does every system satisfying the assumptions below obey\n$$\na^2=(d+2)b\n$$\nin $\\mathbb{F}_q$? Here $d$ is mapped to the field by the canonical map from the integers.",
+      "title": "The Gerzon equality parameter identity over finite fields in dimension at least two"
+    },
+    "zh": {
+      "contribution": "本题登记维数至少为二的精确全称命题，涵盖任意奇特征有限域和任意非退化对称双线性型，并明确向量个数、下标范围及域中等式。",
+      "credit": "Gary R. W. Greaves、Joseph W. Iverson、John Jasper 与 Dustin G. Mixon 在 arXiv:2012.13642v2 的例 5.8 提出问题，并说明带两条同余限制的已知情形。维数至少为二的肯定解答引用固定版本的 TrureTuring 声明。",
+      "motivation": "例 5.8 追问，达到 Gerzon 界时，去掉两条维数同余限制后，等角向量组的公共参数是否仍满足同一恒等式。",
+      "statement": "例 5.8 问，达到 Gerzon 界时，参数恒等式能否去掉 $d\\not\\equiv 0\\pmod p$ 与 $d\\not\\equiv 1\\pmod p$ 这两条限制。对维数 $d\\ge 2$，满足下列假设的每个向量组是否都在 $\\mathbb{F}_q$ 中满足\n$$\na^2=(d+2)b \\,?\n$$\n式中的 $d$ 通过整数到该域的自然映射取值。",
+      "title": "有限域上维数至少为二时的 Gerzon 界取等参数恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192342-76D4-GerzonEqualityParameterIdentity",
+  "review_scope": {
+    "boundary_cases": "The frozen registration starts at d = 2. In dimension one the singleton can have a = 1 and b = 0 over F5 with B(x,y) = xy. The off-diagonal condition is then empty and the identity fails.",
+    "correspondence": {
+      "conclusion": "The theorem asks for a squared equal to the field image of d plus two, multiplied by b. It is a necessary identity for every family meeting the stated hypotheses.",
+      "correspondence": "Choose a basis to transport the space and form to Fin d → F, and use Fin ((d + 1).choose 2) to enumerate the same sequence. Lean quantifies over all choices and takes the identity in F.",
+      "definitions": "Definition 2.1 gives the symmetric nondegenerate bilinear form, and Definition 2.8 specifies a constant diagonal and a constant squared pairing on distinct indices. Proposition 2.9 determines the equality cardinality.",
+      "hypotheses": "The field is finite of odd characteristic, the dimension is at least two, the form is symmetric and nondegenerate, the ordered family has the Gerzon cardinality, and the two equiangular equations and a squared unequal to b are assumed.",
+      "reviewer": "site-review-JT6vK5UvKjLYoiT7t59PRIHPNuaoPPhgzstZhKeYTAU",
+      "scope": "Both omitted congruence classes are admitted in dimension at least two. The neighboring Table 4 existence questions and Problem 5.10 have distinct conclusions.",
+      "source_statement": "The last paragraph of Example 5.8 on printed page 21 asks whether the two dimension congruence conditions for the identity at Gerzon equality can be dropped. The frozen manuscript explicitly takes dimension at least two."
+    },
+    "dependencies": "The mathematical definitions are in Definitions 2.1 and 2.8 and the equality size is from Proposition 2.9. Proposition 2.10 is the source for the previously known restricted case as explained in Example 5.8. The frozen Target.lean imports Mathlib.",
+    "domains": "The variables range over finite fields of odd characteristic, natural dimensions at least two, all symmetric nondegenerate forms on the coordinate spaces, all sequences of the required length, and all pairs of field elements a and b.",
+    "nonvacuity": "Theorem 5.4 supplies a (3,1,12)-ETF for d = 14 over F7 and d = 4 over F3. In those fields a squared is respectively 2 and 0, both distinct from b = 1. These witnesses cover the residues d = 0 and d = 1 modulo the characteristic.",
+    "preparer": "site-publication-7d166138f042437e98adecaea57ddedb14162c04",
+    "reviewer": "site-review-JT6vK5UvKjLYoiT7t59PRIHPNuaoPPhgzstZhKeYTAU",
+    "source_sha256": "e74f59085e60463e606e9a6285d0ff9061a3fd4e5852e85c3d9bf42cd701aadf",
+    "target_digest": "84607abc8621f381b70b2b1ed27c7d35efc6a6e189ce1e7038a3461072fe4236"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gary R. W. Greaves",
+      "Joseph W. Iverson",
+      "John Jasper",
+      "Dustin G. Mixon"
+    ],
+    "locator": "arXiv:2012.13642v2, §5.2, Example 5.8, printed p. 21, final paragraph on removing the congruence restrictions on d in the Gerzon equality identity.",
+    "path": "README.md",
+    "prior_credit": "Greaves, Iverson, Jasper and Mixon pose the question in Example 5.8 and explain the known case with d congruent to neither 0 nor 1 modulo p. TrureTuring proves the identity for d ≥ 2 in D5.S3.QuadraticForms.GerzonEqualityParameterIdentity.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "7d166138f042437e98adecaea57ddedb14162c04",
+    "sha256": "e74f59085e60463e606e9a6285d0ff9061a3fd4e5852e85c3d9bf42cd701aadf"
+  },
+  "source_digest": "e74f59085e60463e606e9a6285d0ff9061a3fd4e5852e85c3d9bf42cd701aadf",
+  "sources": {
+    "README.md": {
+      "sha256": "e74f59085e60463e606e9a6285d0ff9061a3fd4e5852e85c3d9bf42cd701aadf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The parameter identity at Gerzon equality in Example 5.8, for dimensions at least two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Fintype F], ringChar F ≠ 2 →\n    ∀ d : ℕ, 2 ≤ d →\n      ∀ B : LinearMap.BilinForm F (Fin d → F), B.IsSymm → B.Nondegenerate →\n        ∀ (φ : Fin ((d + 1).choose 2) → Fin d → F) (a b : F),\n          ((∀ j, B (φ j) (φ j) = a) ∧ (∀ i j, i ≠ j → B (φ i) (φ j) ^ 2 = b)) →\n          a ^ 2 ≠ b →\n          a ^ 2 = ((d : F) + 2) * b\n",
+    "state": "preparing",
+    "target_digest": "84607abc8621f381b70b2b1ed27c7d35efc6a6e189ce1e7038a3461072fe4236"
+  },
+  "target_id": "proposition"
+}
